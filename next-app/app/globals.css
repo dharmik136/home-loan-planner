@@ -1999,5 +1999,5 @@ body.dark .sched-table th {
    (Header, landing, pricing, sample report) are styled entirely
    with these utilities; without them they render as raw HTML.
    ============================================================ */
-@tailwind components;
+@config "../tailwind.config.js";
 @tailwind utilities;
