@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import {
-  ResponsiveContainer, AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, type TooltipProps,
+  ResponsiveContainer, AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip,
 } from "recharts";
 import type { LoanResult } from "../engine/planning";
 import { formatCompactINR } from "../engine/format";
@@ -130,12 +130,11 @@ export function PortfolioBalanceChart({ results }: Props) {
   );
 }
 
-function PortfolioTip({ active, payload, label, results, colors }: TooltipProps<number, string> & { results: LoanResult[]; colors: string[] }) {
+function PortfolioTip({ active, payload, label, results, colors }: { active?: boolean; payload?: Array<{ dataKey?: string; value?: number }>; label?: string | number; results: LoanResult[]; colors: string[] }) {
   if (!active || !payload?.length) return null;
 
   const totalBaseline = payload.find((p) => p.dataKey === "totalBaseline")?.value ?? 0;
-  
-  // Calculate total plan balance this month
+
   let totalPlan = 0;
   const loanPlanBalances = results.map((r, idx) => {
     const val = payload.find((p) => p.dataKey === `plan_${r.loan.id}`)?.value ?? 0;

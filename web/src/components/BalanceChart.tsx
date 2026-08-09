@@ -1,5 +1,5 @@
 import {
-  ResponsiveContainer, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, type TooltipProps,
+  ResponsiveContainer, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip,
 } from "recharts";
 import type { LoanResult } from "../engine/planning";
 import { formatCompactINR } from "../engine/format";
@@ -52,7 +52,7 @@ export function BalanceChart({ result, index }: Props) {
   );
 }
 
-function ChartTip({ active, payload, label }: TooltipProps<number, string>) {
+function ChartTip({ active, payload, label }: { active?: boolean; payload?: Array<{ dataKey?: string; value?: number }>; label?: string | number }) {
   if (!active || !payload?.length) return null;
   const base = payload.find((p) => p.dataKey === "baseline")?.value ?? 0;
   const plan = payload.find((p) => p.dataKey === "plan")?.value ?? 0;
